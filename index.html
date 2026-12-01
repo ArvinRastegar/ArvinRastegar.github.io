@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arvin Rastegar</title>
-<meta name="description" content="Arvin Rastegar, AI engineer at KIT in Garmisch-Partenkirchen. I build language-model tools that help scientists describe their data in a form machines can read.">
+<meta name="description" content="Arvin Rastegar, AI engineer at KIT. I build language-model tools that help scientists describe their data in a form machines can read.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Arvin Rastegar">
@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://arvinrastegar.github.io/">
 <meta property="og:image" content="https://arvinrastegar.github.io/arvin.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6b4f'/%3E%3Cpath d='M8 48 L24 24 L32 35 L42 18 L56 48 Z' fill='%23fbf8f3'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js");</script>
 <style>
 :root {
   --bg: #fbf8f3;
@@ -23,6 +24,8 @@
   --accent-soft: #e6f0ea;
   --warm: #c0633a;
   --warm-glow: rgba(192, 99, 58, 0.45);
+  --sea: #e3edf2;
+  --coast: #c9c1b2;
   --shadow: 0 1px 2px rgba(31, 36, 33, 0.06), 0 8px 24px rgba(31, 36, 33, 0.06);
   --serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -39,6 +42,8 @@
     --accent-soft: #1d2b24;
     --warm: #e58b62;
     --warm-glow: rgba(229, 139, 98, 0.45);
+    --sea: #10283a;
+    --coast: #4d5c55;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   }
 }
@@ -52,6 +57,8 @@
   --accent-soft: #1d2b24;
   --warm: #e58b62;
   --warm-glow: rgba(229, 139, 98, 0.45);
+  --sea: #10283a;
+  --coast: #4d5c55;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
@@ -70,6 +77,7 @@ a:hover { text-decoration-thickness: 2px; }
 p { margin: 0 0 1rem; }
 .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
 @media (min-width: 40rem) { .wrap { padding: 0 1.5rem; } }
+.icon { width: 1.15rem; height: 1.15rem; flex: none; }
 
 /* Top */
 .hero { display: grid; gap: 1.25rem; align-items: center; padding: 3rem 0 0.5rem; }
@@ -100,7 +108,6 @@ h1 { margin: 0.3rem 0 0.6rem; font: 600 clamp(2.1rem, 6vw, 2.8rem)/1.1 var(--ser
   70% { box-shadow: 0 0 0 0.5rem transparent; }
   100% { box-shadow: 0 0 0 0 transparent; }
 }
-@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
 .sections { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-top: 1.1rem; font: 500 0.92rem/1.4 var(--round); }
 .sections a { color: var(--muted); text-decoration: none; }
 .sections a:hover { color: var(--accent); }
@@ -114,34 +121,70 @@ h2::after {
   border-radius: 3px; background: var(--warm);
 }
 
-/* Timeline */
-.timeline { list-style: none; margin: 0; padding: 0; }
-.timeline > li { position: relative; display: grid; gap: 0.1rem; padding: 0 0 1.5rem 1.6rem; }
-.timeline > li::before {
-  content: ""; position: absolute; left: calc(0.4rem - 1px); top: 0.9rem; bottom: -0.35rem;
-  width: 2px; background: var(--line);
+/* Map */
+.intro { color: var(--muted); }
+.map {
+  position: relative; aspect-ratio: 680 / 528; overflow: hidden;
+  background: var(--sea); border: 1px solid var(--line); border-radius: 16px;
 }
-.timeline > li:last-child::before { display: none; }
-.timeline > li::after {
-  content: ""; position: absolute; left: 0; top: 0.4rem; width: 0.8rem; height: 0.8rem;
-  border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+.map > svg { display: block; width: 100%; height: 100%; }
+.map .land path { fill: var(--surface); stroke: var(--coast); stroke-width: 0.8; stroke-linejoin: round; }
+.map .seas path { fill: var(--sea); stroke: var(--coast); stroke-width: 0.8; stroke-linejoin: round; }
+.map .trail { fill: none; stroke: var(--warm); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.map .web { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 1 5; stroke-linecap: round; opacity: 0.8; }
+.map .plane { fill: var(--warm); }
+@media (prefers-reduced-motion: no-preference) { .map .trail { animation: march 30s linear infinite; } }
+@keyframes march { to { stroke-dashoffset: -400; } }
+.pin {
+  position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center;
+  width: 2rem; height: 2rem; padding: 0; border-radius: 50%; cursor: pointer;
+  background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent);
+  transition: transform 0.15s ease, background 0.15s ease;
 }
-.timeline > li:first-child::after { background: var(--accent); }
-.when { color: var(--muted); letter-spacing: 0.02em; font: 600 0.85rem/1.7 var(--round); }
-@media (min-width: 40rem) {
-  .timeline > li { grid-template-columns: 7rem 1fr; column-gap: 2rem; padding-left: 0; }
-  .timeline > li::before { left: calc(8rem - 1px); }
-  .timeline > li::after { left: 7.6rem; }
-  .when { text-align: right; }
+.pin:hover { transform: translate(-50%, -50%) scale(1.12); }
+.pin.far { border-style: dashed; border-color: var(--muted); color: var(--muted); }
+.pin[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); border-style: solid; color: var(--bg); }
+.pin.now::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--warm);
+  animation: ping 2.4s ease-out infinite;
 }
-.what h3 { margin: 0; font: 600 1.05rem/1.45 var(--sans); }
-.org { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.desc { margin: 0.35rem 0 0; }
-.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.65rem 0 0; padding: 0; }
-.tags li {
-  padding: 0.35rem 0.6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
-  font: 500 0.78rem/1 var(--round);
+@keyframes ping { from { transform: scale(0.75); opacity: 0.9; } to { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pin.now::after { animation: none; opacity: 0.6; } .pin { transition: none; } }
+.lb {
+  position: absolute; padding: 0.1rem 0.35rem; border-radius: 6px; pointer-events: none; white-space: nowrap;
+  background: color-mix(in srgb, var(--surface) 82%, transparent); color: var(--text); font: 600 0.72rem/1.3 var(--round);
 }
+@media (max-width: 34rem) {
+  .lb { display: none; }
+  .pin { width: 1.3rem; height: 1.3rem; border-width: 1px; }
+  .pin .icon { width: 0.75rem; height: 0.75rem; }
+  .pin.now::after { inset: -3px; }
+}
+.legend { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.85rem; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0; padding: 0; }
+.chips button, .step button {
+  padding: 0.45rem 0.75rem; border-radius: 999px; cursor: pointer;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line); font: 500 0.85rem/1 var(--round);
+}
+.chips button:hover, .step button:hover { border-color: var(--accent); }
+.chips button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.chapter {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1rem; padding: 1.1rem 1.2rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+}
+.chapter.has-photo { grid-template-columns: minmax(0, 1fr) 9.5rem; }
+@media (max-width: 34rem) { .chapter.has-photo { grid-template-columns: 1fr; } }
+html.js .chapter { display: none; }
+html.js .chapter.on { display: grid; }
+html:not(.js) .map, html:not(.js) .chips, html:not(.js) .step { display: none; }
+.when { margin: 0; color: var(--muted); letter-spacing: 0.02em; font: 600 0.82rem/1.5 var(--round); }
+.chapter h3 { margin: 0.1rem 0 0.6rem; font: 600 1.3rem/1.25 var(--serif); }
+.chapter ul { list-style: none; display: grid; gap: 0.45rem; margin: 0; padding: 0; }
+.chapter li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.chapter li .icon { margin-top: 0.22rem; color: var(--accent); }
+.chapter .pic { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.step { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.8rem; color: var(--muted); font: 500 0.85rem/1 var(--round); }
+.step .count { margin-left: auto; }
 
 /* Projects */
 .cards { display: grid; gap: 1rem; }
@@ -158,6 +201,11 @@ h2::after {
 .progress strong { color: var(--text); font-weight: 600; }
 .progress .dot { animation: none; }
 .card img { display: block; width: 100%; height: auto; margin-top: 1rem; border: 1px solid var(--line); border-radius: 10px; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.65rem 0 0; padding: 0; }
+.tags li {
+  padding: 0.35rem 0.6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  font: 500 0.78rem/1 var(--round);
+}
 
 /* Along the way */
 .along { list-style: none; display: grid; gap: 0.65rem; margin: 0; padding: 0; }
@@ -178,7 +226,7 @@ h2::after {
 .tiles li:nth-child(even) { transform: rotate(1.2deg); }
 .tiles li:hover { transform: rotate(0deg) translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .tiles li { transition: none; } }
-.tiles svg { display: block; width: 2.3rem; height: 2.3rem; margin: 0 auto 0.5rem; color: var(--accent); }
+.tiles .icon { display: block; width: 2.3rem; height: 2.3rem; margin: 0 auto 0.5rem; color: var(--accent); }
 
 /* Contact */
 .buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -213,17 +261,44 @@ footer p { margin: 0 0 0.4rem; }
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 L12 4 L21 11"/><path d="M5.5 9.5 V20 H18.5 V9.5"/><path d="M10 20 V14.5 H14 V20"/></g></symbol>
+    <symbol id="i-hat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 H21"/><path d="M5 18 C5 13 8.1 9.5 12 9.5 C15.9 9.5 19 13 19 18"/><path d="M10 9.8 V6.5 H14 V9.8"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8 L4 12 L8 16"/><path d="M16 8 L20 12 L16 16"/><path d="M13.5 6 L10.5 18"/></g></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6 H19 V15 H5 Z"/><path d="M3 18.5 H21"/></g></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 L12 4.5 L22 9 L12 13.5 Z"/><path d="M6 11 V15.5 C6 17 9 18.8 12 18.8 C15 18.8 18 17 18 15.5 V11"/><path d="M22 9 V14"/></g></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.6 12.7 L7 21 L12 18.5 L17 21 L15.4 12.7"/></g></symbol>
+    <symbol id="i-fx" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 C6 18 6.5 16 7 12.5 C7.5 9 8 6.5 10.5 6.5"/><path d="M4.5 11.5 H10"/><path d="M13 10.5 L19.5 17.5"/><path d="M19.5 10.5 L13 17.5"/></g></symbol>
+    <symbol id="i-beach" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 C4.5 6.5 8 4 12 4 C16 4 19.5 6.5 20.5 11 Z"/><path d="M12 11 V18"/><path d="M3 20.5 C5 19 7 19 9 20.5 C11 22 13 22 15 20.5 C17 19 19 19 21 20.5"/></g></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5 L21 5 L15.5 20.5 L12 13.5 Z"/><path d="M12 13.5 L21 5"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5 V4.5 M12 19.5 V21.5 M2.5 12 H4.5 M19.5 12 H21.5 M5.3 5.3 L6.7 6.7 M17.3 17.3 L18.7 18.7 M5.3 18.7 L6.7 17.3 M17.3 6.7 L18.7 5.3"/></g></symbol>
+    <symbol id="i-backpack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9 C6.5 6.5 9 4.5 12 4.5 C15 4.5 17.5 6.5 17.5 9 V20 H6.5 Z"/><path d="M6.5 13.5 H17.5"/><path d="M10 4.8 V3 H14 V4.8"/><path d="M10 16.5 H14"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 C6 4.5 9 4.8 12 6.5 C15 4.8 18 4.5 21 5.5 V19 C18 18 15 18.3 12 20 C9 18.3 6 18 3 19 Z"/><path d="M12 6.5 V20"/></g></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 16 H14.2 C14.2 14.8 14.6 14.2 15.4 13.5 C16.9 12.3 18 10.7 18 8.8 C18 5.6 15.3 3 12 3 C8.7 3 6 5.6 6 8.8 C6 10.7 7.1 12.3 8.6 13.5 C9.4 14.2 9.8 14.8 9.8 16 Z"/><path d="M10 19 H14"/><path d="M10.8 21.5 H13.2"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/><path d="M8 9.5 H16"/><path d="M8 12.5 H13"/></g></symbol>
+    <symbol id="i-solar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5 H20 L22 15 H2 Z"/><path d="M3 10.2 H21"/><path d="M9.3 5.5 L8.3 15"/><path d="M14.7 5.5 L15.7 15"/><path d="M12 15 V19"/><path d="M8.5 19.5 H15.5"/></g></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20 L9 8 L12.5 13.5 L15.5 9.5 L22 20 Z"/><path d="M7.3 10.9 L9 8 L10.6 10.6"/></g></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="1.4"/><path d="M12 12.5 V21"/><path d="M8.8 8 A4.5 4.5 0 0 1 15.2 8"/><path d="M6.2 5.4 A8.2 8.2 0 0 1 17.8 5.4"/><path d="M9 21 H15"/></g></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3 L12.6 8.4 L18 10 L12.6 11.6 L11 17 L9.4 11.6 L4 10 L9.4 8.4 Z"/><path d="M18.5 15 L19.2 17.3 L21.5 18 L19.2 18.7 L18.5 21 L17.8 18.7 L15.5 18 L17.8 17.3 Z"/></g></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 L9.5 9 H15.5 L18.5 16"/><path d="M9.5 9 L12.5 16 L15.5 9"/><path d="M8.5 6.5 H11"/><path d="M15.5 9 L14.6 6.5 H17"/></g></symbol>
+    <symbol id="i-mushroom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12 C3.5 7.2 7.3 4 12 4 C16.7 4 20.5 7.2 20.5 12 Z"/><path d="M9.6 12 C9.6 15.4 9.2 18.3 8.6 20 H15.4 C14.8 18.3 14.4 15.4 14.4 12"/></g><circle cx="8.6" cy="8.4" r="0.9" fill="currentColor"/><circle cx="14.6" cy="7.2" r="0.9" fill="currentColor"/><circle cx="12" cy="10" r="0.7" fill="currentColor"/></symbol>
+    <symbol id="i-anchor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7 V21"/><path d="M5 13 C5 17.5 8 21 12 21 C16 21 19 17.5 19 13"/><path d="M3 15 L5 13 L7 15"/><path d="M17 15 L19 13 L21 15"/><path d="M9 10 H15"/></g></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.3"/><path d="M2.5 20 C2.5 16.4 5.4 14 9 14 C12.6 14 15.5 16.4 15.5 20"/><path d="M15.5 4.5 A3.2 3.2 0 0 1 15.5 10.5"/><path d="M18 14.3 C20.1 15 21.5 17.2 21.5 20"/></g></symbol>
+  </defs>
+</svg>
+
 <div class="wrap">
   <header class="hero">
     <img class="portrait" src="arvin.jpg" width="512" height="512" alt="Arvin Rastegar, smiling, in a navy blazer and a light blue shirt">
     <div>
       <p class="eyebrow">Arvin Rastegar</p>
       <h1>Hi, I'm Arvin.</h1>
-      <p class="lede">AI engineer at KIT in Garmisch-Partenkirchen, near Munich. I build language-model tools that help scientists describe their data in a form machines can read.</p>
+      <p class="lede">AI engineer at KIT, living in the Bavarian Alps. I build language-model tools that help scientists describe their data in a form machines can read.</p>
       <p class="now"><span class="dot" aria-hidden="true"></span><span><strong>Right now:</strong> a three-month stay at Helmholtz-Zentrum Hereon in Hamburg, working with the Helmholtz AI consultants.</span></p>
       <nav class="sections" aria-label="Sections">
         <a href="#story">My story</a>
-        <a href="#timeline">Where I've been</a>
+        <a href="#places">Where I've been</a>
         <a href="#projects">Things I've built</a>
         <a href="#life">Off the clock</a>
         <a href="#contact">Say hello</a>
@@ -240,80 +315,121 @@ footer p { margin: 0 0 0.4rem; }
     <section id="story">
       <h2>My story</h2>
       <p>I was born in Shiraz, in Iran, and studied civil engineering there. That's how I found programming: I wanted to write my own extensions for AutoCAD. TU Delft's free online Java courses showed me how, and I was hooked on building software.</p>
-      <p>Machine learning came next, because I loved the maths behind it. So I went to the University of Padova for a master's in data science, with a scholarship, back when language models weren't everywhere yet. The master's took me well beyond Italy: seven months on Erasmus at UPC in Barcelona, the Digital Futures summer school at KTH in Stockholm, and a thesis internship at RISE, the Research Institutes of Sweden. There, with great supervisors and colleagues, I went deep into explainable machine learning and natural language processing. I also learned to explain what models do to people without a technical background.</p>
+      <p>Machine learning came next, because I loved the maths behind it. So I went to the University of Padova for a master's in data science, with a scholarship, back when language models weren't everywhere yet. The master's took me well beyond Italy: a summer in Antalya just for fun, seven months on Erasmus at UPC in Barcelona, the Digital Futures summer school at KTH in Stockholm, and a thesis internship at RISE, the Research Institutes of Sweden. There, with great supervisors and colleagues, I went deep into explainable machine learning and natural language processing. I also learned to explain what models do to people without a technical background.</p>
       <p>Next came Glint Solar, an Oslo start-up whose software helps developers find good sites for solar parks. I worked with them remotely on data pipelines and learned a lot about the solar industry.</p>
-      <p>Since 2024 I've been at the Karlsruhe Institute of Technology, at its campus in Garmisch-Partenkirchen. I started as a data scientist, working on time-series forecasting and data pipelines for lidars and other sensors. Soon after, I moved into language models and agentic AI, and it has become my favourite kind of work. Today I'm the technical lead and main developer of the I-ADOPT Variable Description Service, which we build with the GO FAIR Foundation.</p>
-      <p>I've lived in six countries: Iran, Turkey, Italy, Spain, Sweden and Germany. In each one I tried to learn the language, and German is my current project. Garmisch, at the foot of the Alps, has become home.</p>
+      <p>These days I'm at the Karlsruhe Institute of Technology, at its campus in the Alps. I started as a data scientist, working on time-series forecasting and data pipelines for lidars and other sensors. Soon after, I moved into language models and agentic AI, and it has become my favourite kind of work. Today I'm the technical lead and main developer of the I-ADOPT Variable Description Service, which we build with the GO FAIR Foundation.</p>
+      <p>I've lived in six countries: Iran, Turkey, Italy, Spain, Sweden and Germany. In each one I tried to learn the language, and German is my current project. A small town at the foot of the Alps has become home.</p>
     </section>
 
-    <section id="timeline">
+    <section id="places">
       <h2>Where I've been</h2>
-      <ol class="timeline">
-        <li>
-          <span class="when">2026</span>
-          <div class="what">
-            <h3>Research stay</h3>
-            <p class="org">Helmholtz-Zentrum Hereon, Hamburg</p>
-            <p class="desc">Three months with the Helmholtz AI consultants.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2024 – now</span>
-          <div class="what">
-            <h3>Data scientist</h3>
-            <p class="org">Karlsruhe Institute of Technology (KIT), Garmisch-Partenkirchen</p>
-            <p class="desc">Technical lead and main developer of the I-ADOPT Variable Description Service. Time-series forecasting and data pipelines for lidars and other sensors.</p>
-            <ul class="tags" aria-label="Tools">
-              <li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Docker</li><li>Language models</li>
+      <p class="intro">A rough map of my life so far. Tap a pin or a chapter. The order is real, the dates are fuzzy on purpose.</p>
+      <div class="map" id="map">
+        <svg viewBox="0 0 680 528" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
+      </div>
+      <p class="legend">Solid pins are places I lived. Dashed pins are things I did online or remotely.</p>
+      <ul class="chips" id="chips" aria-label="Chapters"></ul>
+
+      <div id="chapters">
+        <article class="chapter" data-k="shiraz" data-chip="1 · Shiraz">
+          <div>
+            <p class="when">Where it started</p>
+            <h3>Shiraz</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Born here, in the city of poets and gardens</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-hat"/></svg><span>Studied civil engineering at Azad University</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Wrote my first code: my own AutoCAD extensions</span></li>
             </ul>
           </div>
-        </li>
-        <li>
-          <span class="when">2023</span>
-          <div class="what">
-            <h3>Glint Solar</h3>
-            <p class="org">Oslo, remote</p>
-            <p class="desc">Data pipelines for software that helps developers find good sites for solar parks.</p>
+        </article>
+        <article class="chapter" data-k="delft" data-chip="2 · TU Delft">
+          <div>
+            <p class="when">Online, early on</p>
+            <h3>TU Delft, online</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><span>Learned Java from TU Delft's free online courses</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>And got hooked on building software</span></li>
+            </ul>
           </div>
-        </li>
-        <li>
-          <span class="when">2022 – 2023</span>
-          <div class="what">
-            <h3>Thesis internship</h3>
-            <p class="org">RISE Research Institutes of Sweden, Stockholm</p>
-            <p class="desc">Explainable machine learning and natural language processing, and explaining models to people without a technical background.</p>
+        </article>
+        <article class="chapter" data-k="padova" data-chip="3 · Padova">
+          <div>
+            <p class="when">Student years</p>
+            <h3>Padova</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg><span>Master's in data science at the University of Padova</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><span>With a scholarship</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-fx"/></svg><span>Fell for the maths behind machine learning</span></li>
+            </ul>
           </div>
-        </li>
-        <li>
-          <span class="when">2022</span>
-          <div class="what">
-            <h3>Digital Futures summer school</h3>
-            <p class="org">KTH Royal Institute of Technology, Stockholm</p>
+        </article>
+        <article class="chapter" data-k="antalya" data-chip="4 · Antalya">
+          <div>
+            <p class="when">A summer, just for fun</p>
+            <h3>Antalya</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-beach"/></svg><span>Two summer months by the sea, just for fun</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg><span>Then off to Barcelona</span></li>
+            </ul>
           </div>
-        </li>
-        <li>
-          <span class="when">2021</span>
-          <div class="what">
-            <h3>Erasmus exchange, seven months</h3>
-            <p class="org">Universitat Politècnica de Catalunya (UPC), Barcelona</p>
+        </article>
+        <article class="chapter" data-k="barcelona" data-chip="5 · Barcelona">
+          <div>
+            <p class="when">Seven sunny months</p>
+            <h3>Barcelona</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-backpack"/></svg><span>Erasmus exchange at UPC</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span>Courses in survival analysis and spatial epidemiology, in the sun</span></li>
+            </ul>
           </div>
-        </li>
-        <li>
-          <span class="when">2020 – 2023</span>
-          <div class="what">
-            <h3>MSc Data Science</h3>
-            <p class="org">University of Padova, Italy</p>
-            <p class="desc">With a scholarship.</p>
+        </article>
+        <article class="chapter" data-k="stockholm" data-chip="6 · Stockholm">
+          <div>
+            <p class="when">A year up north</p>
+            <h3>Stockholm</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Digital Futures summer school at KTH</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Thesis internship at RISE: explaining what machine-learning models do</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Learned to explain models to people without a technical background</span></li>
+            </ul>
           </div>
-        </li>
-        <li>
-          <span class="when">Earlier</span>
-          <div class="what">
-            <h3>BSc Civil Engineering</h3>
-            <p class="org">Azad University, Shiraz, Iran</p>
+        </article>
+        <article class="chapter" data-k="oslo" data-chip="7 · Oslo">
+          <div>
+            <p class="when">From afar</p>
+            <h3>Oslo, remote</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-solar"/></svg><span>Data pipelines for Glint Solar, a start-up that finds good sites for solar parks</span></li>
+            </ul>
           </div>
-        </li>
-      </ol>
+        </article>
+        <article class="chapter" data-k="alps" data-chip="8 · The Alps">
+          <div>
+            <p class="when">Home, these days</p>
+            <h3>The Alps</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-signal"/></svg><span>Data scientist at KIT: forecasts and lidar data</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg><span>Technical lead of an LLM tool that helps scientists describe their data</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg><span>Weekends: mountains, bikes and mushroom picking</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="chapter" data-k="hamburg" data-chip="Now · Hamburg">
+          <div>
+            <p class="when">This winter</p>
+            <h3>Hamburg</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-anchor"/></svg><span>Three months at Helmholtz-Zentrum Hereon</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span>Working with the Helmholtz AI consultants</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <div class="step">
+        <button type="button" data-step="-1">← Back</button>
+        <button type="button" data-step="1">Next →</button>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
     </section>
 
     <section id="projects">
@@ -347,22 +463,10 @@ footer p { margin: 0 0 0.4rem; }
       <h2>Off the clock</h2>
       <p>When I'm not at a keyboard, you'll find me in the mountains, on my bike, or picking mushrooms in the forest (carefully). Evenings belong to series, documentaries and big-picture books like Yuval Noah Harari's <cite>Sapiens</cite>.</p>
       <ul class="tiles">
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20 L9 8 L12.5 13.5 L15.5 9.5 L22 20 Z"/><path d="M7.3 10.9 L9 8 L10.6 10.6"/></svg>
-          Mountains
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 L9.5 9 H15.5 L18.5 16"/><path d="M9.5 9 L12.5 16 L15.5 9"/><path d="M8.5 6.5 H11"/><path d="M15.5 9 L14.6 6.5 H17"/></svg>
-          Cycling
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12 C3.5 7.2 7.3 4 12 4 C16.7 4 20.5 7.2 20.5 12 Z"/><path d="M9.6 12 C9.6 15.4 9.2 18.3 8.6 20 H15.4 C14.8 18.3 14.4 15.4 14.4 12"/><circle cx="8.6" cy="8.4" r="0.9" fill="currentColor" stroke="none"/><circle cx="14.6" cy="7.2" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r="0.7" fill="currentColor" stroke="none"/></svg>
-          Mushroom picking
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5 C6 4.5 9 4.8 12 6.5 C15 4.8 18 4.5 21 5.5 V19 C18 18 15 18.3 12 20 C9 18.3 6 18 3 19 Z"/><path d="M12 6.5 V20"/></svg>
-          Books and documentaries
-        </li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg>Mountains</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-bike"/></svg>Cycling</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-mushroom"/></svg>Mushroom picking</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Books and documentaries</li>
       </ul>
     </section>
 
@@ -381,8 +485,132 @@ footer p { margin: 0 0 0.4rem; }
       <path d="M0 54 L42 46 L70 50 L112 30 L138 40 L170 24 L196 34 L232 12 L262 30 L290 22 L330 44 L372 36 L410 16 L436 26 L470 6 L500 28 L540 20 L578 40 L612 32 L650 46 L690 38 L720 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
     </svg>
     <p>Hosted on GitHub Pages. This site sets no cookies and has no tracking; GitHub keeps visitors' IP addresses for security (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Docs</a>).</p>
-    <p>Last updated November 2026.</p>
+    <p>Last updated December 2026.</p>
   </footer>
 </div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg", W = 680, H = 528;
+  var X = function (lon) { return (lon + 11) * 9.577; };
+  var Y = function (lat) { return (66 - lat) * 13.55; };
+  function poly(a) {
+    var d = "";
+    for (var i = 0; i < a.length; i += 2) d += (i ? "L" : "M") + X(a[i]).toFixed(1) + "," + Y(a[i + 1]).toFixed(1);
+    return d + "Z";
+  }
+  // Coastlines drawn by hand, roughly: [lon, lat, lon, lat, ...]
+  var LAND = [
+    [70,72,62,70,41,67.5,33,69.3,30,69.8,25.8,71.1,23.7,70.6,18.9,69.6,16,68.4,14.4,67.3,12.5,65.9,10.5,64.5,9,63.6,6.2,62.5,5,61.6,5.3,60.4,5.6,59,7,58,8.6,58.3,9.7,59,10.7,59.9,11,59,11.9,57.7,12.8,56.6,13,55.4,14.4,55.6,16,56.2,16.7,58,18.1,59.3,17.2,60.7,17.9,62.6,20.3,63.8,21.5,64.9,24.1,65.8,25.4,65,23,64,21.6,63.1,21.5,61.5,21.3,60.6,22.3,60.4,24.9,60.1,27,60.5,28.8,60.6,30.2,59.9,28,59.5,24.7,59.4,23.4,59,23.5,58.3,24.4,58.3,24.1,57,22.6,57.7,21.6,57.4,21,56.5,21.1,55.7,20,54.9,18.6,54.4,16,54.3,14.2,53.9,12.1,54.2,10.9,54,10.8,54.6,10,54.8,10.2,56.2,10.5,57.5,10.6,57.7,9.9,57.6,8.6,57.1,8.1,56.5,8.1,55.6,8.6,55,8.7,54.4,8.9,53.9,8,53.6,7,53.4,6,53.5,4.8,53,4.4,52.2,3.6,51.4,2.5,51.1,1.6,50.9,1.6,50.2,0.1,49.6,-1.3,49.7,-1.6,48.7,-3,48.8,-4.8,48.4,-4.3,47.8,-2.5,47.3,-1.2,46.2,-1.2,44.6,-1.8,43.4,-3.8,43.5,-6,43.6,-8,43.7,-9.3,43,-8.9,42.1,-8.7,41.1,-9.5,38.7,-8.9,37,-7.4,37.2,-6,36.5,-5.6,36,-4.4,36.7,-2,36.7,-0.7,37.6,0.2,38.7,-0.3,39.5,0.9,40.8,2.2,41.4,3.2,42.3,3,43,4.8,43.4,5.4,43.3,7.3,43.7,8.9,44.4,10.2,43.9,10.3,43.5,11.2,42.4,12.3,41.7,13.6,41.2,14.3,40.6,15.6,40,16.2,38.9,15.65,38.1,16.5,38.4,17.1,39,16.6,39.7,17.2,40.4,18,40.1,18.5,39.8,18.5,40.2,17.9,40.65,16.9,41.1,15.9,41.6,16.1,41.9,15,42,14.2,42.5,13.5,43.6,12.6,44,12.3,44.4,12.3,45.4,13,45.7,13.8,45.7,13.9,44.8,14.3,45.3,15.2,44.1,16.4,43.5,18.1,42.6,19.3,41.9,19.5,40.4,20.2,39.5,20.7,38.8,21.7,38.3,21.3,37.8,21.7,36.8,22.5,36.4,23,36.5,23.2,37.4,22.8,37.9,23.7,37.9,24,37.7,24.1,38.2,23.4,38.6,22.6,39.4,22.9,40.6,23.8,40.7,24.4,40.9,25.5,40.9,26.2,40.6,26.6,40.3,26.1,39.5,26.9,38.4,26.3,38.3,27.3,37.9,27.4,37,28.3,36.8,29.1,36.6,30,36.2,30.7,36.9,32,36.5,32.8,36,34,36.3,34.6,36.8,36.2,36.6,35.9,35.5,35.8,34.9,35.5,33.9,35,32.8,34.8,32.1,34.5,31.5,33,31.1,32.3,31.3,31,31.6,29.9,31.2,28,30.9,25.2,31.6,23,32.6,21,32.9,20.1,32.1,19.6,30.3,17.5,30.9,15.3,32.4,13.2,32.9,11.1,33.3,10.1,34.2,10.8,35.8,11,36.8,10.2,37.2,9,37.1,7.8,36.9,5.4,36.7,3,36.8,1.3,36.5,-0.6,35.7,-2.2,35.1,-3.9,35.2,-5.4,35.9,-5.8,35.8,-6.1,35,-7.6,33.6,-9.6,30.4,-14,28,-14,20,70,20],
+    [-5.7,50.1,-4.2,50.4,-3.4,50.6,-1.9,50.7,-0.8,50.8,1.3,51.1,1.4,51.4,0.7,51.5,1.3,51.9,1.7,52.5,1.3,52.9,0.3,52.8,0.1,53.6,-0.6,54.5,-1.4,55,-2,55.8,-2.6,56.1,-2,57.1,-1.8,57.6,-3,57.7,-3.1,58.6,-5,58.6,-5.4,58,-5.7,57.3,-5.6,56.4,-5.7,55.3,-4.9,55.7,-5,54.8,-3.4,54.9,-3,53.9,-3,53.4,-4.6,53.3,-4.1,52.9,-4.1,52.4,-5.1,51.8,-4.1,51.6,-3.2,51.4,-4.2,51.2,-5,50.5],
+    [-10,51.6,-8.5,51.6,-6.4,52.2,-6,53,-6.2,53.4,-6,54,-5.6,54.6,-6.2,55.2,-7.4,55.3,-8.5,54.3,-10,54.2,-9.9,53.4,-10.3,52.2],
+    [12.4,37.8,13.4,38.2,15.65,38.25,15.1,37.5,15.1,36.7,14.3,36.9,12.6,37.6],
+    [8.4,41.2,9.2,41.2,9.8,40.5,9.6,39.2,9.1,39.2,8.5,38.9,8.4,39.7,8.5,40.6,8.2,40.9],
+    [9.4,43,9.6,42.6,9.4,41.6,9.2,41.4,8.7,41.7,8.6,42.3,8.8,42.6],
+    [23.5,35.6,24.3,35.4,25.5,35.3,26.3,35.2,26.2,35,24.8,34.9,23.6,35.2],
+    [32.3,35,33,35.4,34.6,35.7,34,35,33,34.6,32.4,34.7],
+    [10.9,55.7,11.6,56,12.6,56.1,12.6,55.6,12.1,55,11.2,55.2],
+    [2.35,39.55,3,39.9,3.45,39.75,3.2,39.35,2.7,39.45]
+  ];
+  var SEAS = [
+    [29.1,41.2,28.1,41.6,27.7,42.4,27.9,43.2,28.6,44.2,29.6,45.2,30.6,46.4,31.6,46.6,32.6,46,33.6,45.9,32.5,45.3,33.5,44.5,34.4,44.5,35.4,45,36.5,45.3,37.3,45.1,37.8,44.7,39.7,43.6,40.9,43,41.6,42,41.6,41.6,40.4,41,39.7,41,38.4,40.9,37,41.2,36.3,41.3,35.2,42,33.8,42,32.5,41.8,31.4,41.2,30,41.2],
+    [26.7,40.4,27.5,40.95,28.9,41,29.3,40.75,28,40.4,27,40.3],
+    [48.9,38.4,49.5,37.5,50.3,36.9,51.5,36.7,53,36.8,54,37,53.9,37.6,53.9,38.9,53,40,52.8,41.2,52.5,42,51.3,43.2,51.2,43.7,51,44.5,50.3,44.6,51.3,45.3,53,45.5,53.2,46.8,51.9,47.1,49.2,46.5,48,46.3,47.2,45,47.5,44,47.5,43,48.3,42.1,49,41.5,49.6,40.6,49.9,40.4,49.4,40.1,49,39.3],
+    [48,30,49.5,30,50.3,29.3,50.9,28.8,51.5,27.9,52.6,27.4,54,26.6,55.5,26.8,56.3,27.2,56.7,27,57.3,25.8,59,25.4,61.6,25.2,63,25,63,22,58.6,23.6,57,24.2,56.4,25.2,56.4,26.2,56.1,26.3,55.3,25.3,54.4,24.4,52.6,24.2,51.6,24.6,51.5,25.3,51.6,26.1,51,26,50.6,25.5,50.2,26.3,49.6,27.1,48.9,27.6,48.4,28.4,47.9,29.4],
+    [32.55,29.97,33.1,28.9,33.6,28.2,34.25,27.73,34.65,28.9,34.9,29.5,35,29.5,35.2,28,35.7,27.3,36.6,26,37.9,24.1,39,22,36.5,22,35.5,23.9,34.3,26.1,33.8,27.2,32.9,28.6,32.4,29.6]
+  ];
+  // Stops: lon, lat, label side, icon, label, far (online or remote)
+  var STOPS = {
+    shiraz: [52.53, 29.59, "l", "home", "Shiraz"],
+    delft: [4.36, 52.01, "l", "laptop", "TU Delft", true],
+    padova: [11.88, 45.1, "r", "school", "Padova"],
+    antalya: [30.7, 36.9, "b", "beach", "Antalya"],
+    barcelona: [2.17, 41.39, "b", "sun", "Barcelona"],
+    stockholm: [18.07, 59.33, "r", "bulb", "Stockholm"],
+    oslo: [10.75, 59.91, "l", "solar", "Oslo", true],
+    alps: [10.6, 47.9, "l", "mountain", "The Alps"],
+    hamburg: [9.99, 53.55, "r", "anchor", "Hamburg"]
+  };
+  var TRAIL = ["shiraz", "padova", "antalya", "barcelona", "stockholm", "alps", "hamburg"];
+
+  var map = document.getElementById("map"), svg = map.querySelector("svg");
+  function group(cls) { var g = document.createElementNS(NS, "g"); g.setAttribute("class", cls); svg.appendChild(g); return g; }
+  function path(parent, d, cls) { var p = document.createElementNS(NS, "path"); p.setAttribute("d", d); if (cls) p.setAttribute("class", cls); parent.appendChild(p); return p; }
+  var land = group("land"), seas = group("seas"), lines = group("lines");
+  LAND.forEach(function (a) { path(land, poly(a)); });
+  SEAS.forEach(function (a) { path(seas, poly(a)); });
+
+  function at(k) { return [X(STOPS[k][0]), Y(STOPS[k][1])]; }
+  function arc(a, b, bend) {
+    var p = at(a), q = at(b), mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = q[0] - p[0], dy = q[1] - p[1];
+    return "M" + p[0].toFixed(1) + "," + p[1].toFixed(1) + "Q" + (mx - dy * bend).toFixed(1) + "," + (my + dx * bend).toFixed(1) + " " + q[0].toFixed(1) + "," + q[1].toFixed(1);
+  }
+  var d = "";
+  for (var i = 0; i < TRAIL.length - 1; i++) d += arc(TRAIL[i], TRAIL[i + 1], 0.18);
+  var trail = path(lines, d, "trail");
+  trail.id = "trail";
+  path(lines, arc("shiraz", "delft", -0.22), "web");
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var plane = document.createElementNS(NS, "path");
+    plane.setAttribute("d", "M-7,-4.5 L7,0 L-7,4.5 L-3.5,0 Z");
+    plane.setAttribute("class", "plane");
+    var move = document.createElementNS(NS, "animateMotion");
+    move.setAttribute("dur", "45s");
+    move.setAttribute("repeatCount", "indefinite");
+    move.setAttribute("rotate", "auto");
+    var mpath = document.createElementNS(NS, "mpath");
+    mpath.setAttribute("href", "#trail");
+    move.appendChild(mpath);
+    plane.appendChild(move);
+    lines.appendChild(plane);
+  }
+
+  var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
+  var keys = chapters.map(function (c) { return c.dataset.k; });
+  var chips = document.getElementById("chips"), count = document.getElementById("count"), current = keys[0];
+
+  chapters.forEach(function (c) {
+    var k = c.dataset.k, s = STOPS[k], p = at(k), title = c.querySelector("h3").textContent;
+    var pin = document.createElement("button");
+    pin.type = "button";
+    pin.className = "pin" + (s[5] ? " far" : "") + (k === "hamburg" ? " now" : "");
+    pin.style.left = (p[0] / W * 100) + "%";
+    pin.style.top = (p[1] / H * 100) + "%";
+    pin.dataset.k = k;
+    pin.setAttribute("aria-label", title);
+    pin.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-' + s[3] + '"/></svg>';
+    map.appendChild(pin);
+    var lb = document.createElement("span");
+    lb.className = "lb";
+    lb.textContent = s[4];
+    var off = { l: [-19, 0, "translate(-100%, -50%)"], r: [19, 0, "translate(0, -50%)"], b: [0, 18, "translate(-50%, 0)"] }[s[2]];
+    lb.style.left = ((p[0] + off[0]) / W * 100) + "%";
+    lb.style.top = ((p[1] + off[1]) / H * 100) + "%";
+    lb.style.transform = off[2];
+    map.appendChild(lb);
+    var li = document.createElement("li"), chip = document.createElement("button");
+    chip.type = "button";
+    chip.dataset.k = k;
+    chip.textContent = c.dataset.chip;
+    li.appendChild(chip);
+    chips.appendChild(li);
+  });
+
+  function show(k) {
+    current = k;
+    chapters.forEach(function (c) { c.classList.toggle("on", c.dataset.k === k); });
+    document.querySelectorAll("button[data-k]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"); });
+    count.textContent = (keys.indexOf(k) + 1) + " of " + keys.length;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-k]");
+    if (b) { show(b.dataset.k); return; }
+    var s = e.target.closest("button[data-step]");
+    if (s) { var n = keys.indexOf(current) + Number(s.dataset.step); show(keys[(n + keys.length) % keys.length]); }
+  });
+  show(keys[0]);
+})();
+</script>
 </body>
 </html>
