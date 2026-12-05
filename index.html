@@ -378,7 +378,7 @@ footer p { margin: 0 0 0.3rem; }
 <header class="hero" id="top">
   <svg class="terrain" id="terrain" aria-hidden="true" focusable="false"></svg>
   <img class="scene" src="home-mountains.jpg" width="1600" height="1067" alt="" fetchpriority="high">
-  <p class="home-pin" aria-hidden="true"><span class="mark"></span>Home, these days</p>
+  <p class="home-pin" aria-hidden="true"><span class="mark"></span>Home: the Bavarian Alps</p>
   <div class="wrap">
     <div class="hello">
       <div class="who">
@@ -404,9 +404,9 @@ footer p { margin: 0 0 0.3rem; }
   <section id="story" class="story">
     <div class="wrap">
       <h2>My story</h2>
-      <p>I was born in Shiraz and studied civil engineering there. Wanting my own AutoCAD extensions taught me to program, with TU Delft’s free Java courses, and I was hooked.</p>
+      <p>I live in the Bavarian Alps and work at the Karlsruhe Institute of Technology, leading an LLM tool that helps scientists describe their data. Six countries so far, and I try to learn each language. German is the current one.</p>
+      <p>It started in Shiraz, where I was born and studied civil engineering. Wanting my own AutoCAD extensions taught me to program, with TU Delft’s free Java courses, and I was hooked.</p>
       <p>Machine learning pulled me to Padova for a master’s in data science, and the master’s pulled me further: a summer in Antalya, an Erasmus in Barcelona, a thesis on explainable machine learning at RISE in Stockholm.</p>
-      <p>Today I’m at the Karlsruhe Institute of Technology, in the Alps, leading an LLM tool that helps scientists describe their data. Six countries so far, and I try to learn each language. German is the current one.</p>
     </div>
   </section>
 
@@ -1051,7 +1051,8 @@ footer p { margin: 0 0 0.3rem; }
     if (k) { show(k); fly(k); }
   });
   place();
-  show(keys[0], true);
+  /* The map opens on home, the Alps; the signs keep the order of the route */
+  show("alps", true);
   /* The plane and the pulse at Hamburg start once, when most of the map is in view */
   function wake() {
     mapEl.classList.add("awake");
